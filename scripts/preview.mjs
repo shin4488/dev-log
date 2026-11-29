@@ -1,3 +1,4 @@
+// @ts-check
 import { preview } from 'astro';
 
 // Playwright owns this server's lifetime. The CLI may detach in agent environments.

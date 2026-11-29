@@ -1,6 +1,10 @@
 import { test, expect } from './fixtures';
 import type { Page } from '@playwright/test';
 
+// gtag() queues the arguments of each call: for an event, the command, the event name, and the parameters.
+type DataLayerEntry = [string, string, Record<string, unknown>];
+type AnalyticsWindow = Window & { dataLayer?: DataLayerEntry[] };
+
 const japaneseText = /[\u3040-\u30ff\u3400-\u9fff]/u;
 
 async function expectNotFoundLanguage(page: Page, locale: 'ja' | 'en') {
@@ -97,7 +101,7 @@ test.describe('published routes', () => {
       expect(
         await page
           .locator('img')
-          .evaluateAll((images) =>
+          .evaluateAll((images: HTMLImageElement[]) =>
             images
               .filter(
                 (image) =>
@@ -258,8 +262,9 @@ test('manifest icons and social preview image remain available', async ({
     '384x384',
     '512x512',
   ]);
-  for (const icon of manifest.icons)
+  for (const icon of manifest.icons) {
     expect((await request.get(icon.src)).ok()).toBeTruthy();
+  }
   await page.goto('ja/');
   const og = await page
     .locator('meta[property="og:image"]')
@@ -298,11 +303,9 @@ test('analytics sends one page view for initial load and each internal navigatio
   await page.goto('ja/');
   const views = () =>
     page.evaluate(() =>
-      Array.from((window as any).dataLayer || [])
-        .filter(
-          (entry: any) => entry[0] === 'event' && entry[1] === 'page_view',
-        )
-        .map((entry: any) => entry[2].page_path),
+      Array.from((window as AnalyticsWindow).dataLayer || [])
+        .filter((entry) => entry[0] === 'event' && entry[1] === 'page_view')
+        .map((entry) => entry[2].page_path),
     );
   await expect(
     page.locator('script[src*="googletagmanager.com/gtag/js"]'),
@@ -311,11 +314,11 @@ test('analytics sends one page view for initial load and each internal navigatio
   await page.getByRole('link', { name: 'English', exact: true }).click();
   await expect.poll(views).toEqual(['/dev-log/ja/', '/dev-log/']);
   const latest = await page.evaluate(() =>
-    Array.from((window as any).dataLayer)
-      .filter((entry: any) => entry[1] === 'page_view')
+    Array.from((window as AnalyticsWindow).dataLayer!)
+      .filter((entry) => entry[1] === 'page_view')
       .at(-1),
   );
-  expect((latest as any)[2]).toMatchObject({
+  expect(latest?.[2]).toMatchObject({
     page_title: 'About | Dev Log',
     page_type: 'about',
     page_location: baseURL,
@@ -358,7 +361,9 @@ test('site theme preserves the hero gradient, heading colors, table surfaces and
         current = current.parentElement
       ) {
         const image = getComputedStyle(current).backgroundImage;
-        if (image !== 'none') return image;
+        if (image !== 'none') {
+          return image;
+        }
       }
       return 'none';
     });
@@ -570,9 +575,9 @@ test('analytics records meaningful section and link interactions on the profile'
   const events = (name: string) =>
     page.evaluate(
       (name) =>
-        Array.from((window as any).dataLayer || [])
-          .filter((entry: any) => entry[0] === 'event' && entry[1] === name)
-          .map((entry: any) => entry[2]),
+        Array.from((window as AnalyticsWindow).dataLayer || [])
+          .filter((entry) => entry[0] === 'event' && entry[1] === name)
+          .map((entry) => entry[2]),
       name,
     );
   await page.getByRole('link', { name: '個人開発', exact: true }).click();
@@ -634,6 +639,7 @@ test('language switching translates the portfolio and survives reload', async ({
   );
   await expect(page.locator('footer')).toHaveText(/^© \d{4} shin4488$/);
   // The language control is the only Japanese text on the English page.
+  // biome-ignore lint/performance/useDomNodeTextContent: This is Playwright's Locator.innerText(), not the DOM property that the rule targets.
   const mainText = await page.locator('main').innerText();
   expect(mainText.replace('日本語', '')).not.toMatch(japaneseText);
   await page.reload();
@@ -773,7 +779,9 @@ for (const [route, destination] of [
       releaseModules = resolve;
     });
     await page.route('**/_astro/*.js', async (route) => {
-      if (!allowModules) await modules;
+      if (!allowModules) {
+        await modules;
+      }
       await route.continue();
     });
     try {
@@ -885,12 +893,11 @@ test.describe('browser language preferences', () => {
       await expect
         .poll(() =>
           page.evaluate(() =>
-            Array.from((window as any).dataLayer || [])
+            Array.from((window as AnalyticsWindow).dataLayer || [])
               .filter(
-                (entry: any) =>
-                  entry[0] === 'event' && entry[1] === 'page_view',
+                (entry) => entry[0] === 'event' && entry[1] === 'page_view',
               )
-              .map((entry: any) => entry[2]),
+              .map((entry) => entry[2]),
           ),
         )
         .toEqual([

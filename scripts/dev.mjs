@@ -1,3 +1,4 @@
+// @ts-check
 import { dev } from 'astro';
 
 // Playwright owns this server's lifetime, including in agent environments.
