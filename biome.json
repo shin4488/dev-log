@@ -21,7 +21,6 @@
     }
   },
   "linter": {
-    "includes": ["src/**/*.{ts,tsx}"],
     "rules": {
       "preset": "recommended",
       "suspicious": {

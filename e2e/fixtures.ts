@@ -3,6 +3,7 @@ import { test as base, expect } from '@playwright/test';
 // Network responses and console locations can differ by a URL fragment.
 const requestUrl = (url: string) => url.split('#')[0];
 
+// biome-ignore lint/suspicious/noConfusingVoidType: The fixture provides no value, and use() takes no argument only when the type is void.
 export const test = base.extend<{ browserDiagnostics: void }>({
   browserDiagnostics: [
     async ({ page }, use) => {
