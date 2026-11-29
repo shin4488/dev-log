@@ -11,6 +11,7 @@ Astro と React で作る日本語・英語の自己紹介・ポートフォリ�
 - 基盤・依存の変更時は `yarn typecheck`・`yarn audit:dependencies` も実行する。ページや配信の変更時は `GOOGLE_ANALYTICS_MEASUREMENT_ID=G-TEST yarn build` の後に `yarn test:e2e` を実行し、必要に応じて変更前と PC/スマホの表示を比較する。
 - 整形は変更したファイルに絞る。`yarn format` は広い範囲を書き換えるため、無関係な差分を含めない。`.env.development` の内容をコミット・ログ・文書に転記しない。
 - 継続する改善候補は [docs/improvement-backlog.md](docs/improvement-backlog.md)を使う。
+- Search Console の表示について決定済みのことは [docs/analytics.md](docs/analytics.md#検索への登録search-console)を参照する。
 
 ## 作業の進め方
 
