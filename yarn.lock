@@ -289,13 +289,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@astrojs/sitemap@npm:3.7.5":
-  version: 3.7.5
-  resolution: "@astrojs/sitemap@npm:3.7.5"
+"@astrojs/sitemap@npm:3.7.6":
+  version: 3.7.6
+  resolution: "@astrojs/sitemap@npm:3.7.6"
   dependencies:
     sitemap: "npm:^10.0.0"
     zod: "npm:^4.6.7"
-  checksum: 10c0/d1dd47c67fc98d4e8376a336a3cff9e0c0991f17f947260425f7bb66f50560982aa4be38a73532d6f4bd487bc42e10fd78bf80a453e2ecd4c1d6dce0401bc373
+  checksum: 10c0/6100b534f92acc902db820df2fd32b1c7ec3635c6077c4b29ae88740d2fe1efe40f815452a4be85ef0308a442c4e7ff10859cd1a7899e68c5dee7418d741436b
   languageName: node
   linkType: hard
 
@@ -2374,7 +2374,7 @@ __metadata:
   dependencies:
     "@astrojs/check": "npm:0.9.12"
     "@astrojs/react": "npm:7.1.9"
-    "@astrojs/sitemap": "npm:3.7.5"
+    "@astrojs/sitemap": "npm:3.7.6"
     "@biomejs/biome": "npm:2.6.8"
     "@playwright/test": "npm:1.65.1"
     "@popperjs/core": "npm:^2.11.8"
