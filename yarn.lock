@@ -192,6 +192,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@astrojs/internal-helpers@npm:^0.14.0":
+  version: 0.14.0
+  resolution: "@astrojs/internal-helpers@npm:0.14.0"
+  dependencies:
+    "@types/hast": "npm:^3.0.5"
+    "@types/mdast": "npm:^4.0.4"
+    picomatch: "npm:^4.0.7"
+    retext-smartypants: "npm:^6.2.0"
+    shiki: "npm:^4.6.0"
+    smol-toml: "npm:^1.9.1"
+    unified: "npm:^11.0.5"
+    yaml: "npm:^2.9.1"
+  checksum: 10c0/180297aba85b993953e3d99ff32be00ceadbcf4c4f9b4ec52ad0914942511e5cd6688a111827c339ebe4644dd3a93022faf1fe5a605041a56acb67d3e20f4d61
+  languageName: node
+  linkType: hard
+
 "@astrojs/language-server@npm:^2.17.3":
   version: 2.17.3
   resolution: "@astrojs/language-server@npm:2.17.3"
@@ -248,30 +264,31 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@astrojs/react-renderer@npm:^0.1.3":
-  version: 0.1.3
-  resolution: "@astrojs/react-renderer@npm:0.1.3"
+"@astrojs/react-renderer@npm:^0.1.5":
+  version: 0.1.5
+  resolution: "@astrojs/react-renderer@npm:0.1.5"
   dependencies:
-    "@astrojs/internal-helpers": "npm:^0.13.2"
-    "@astrojs/runtime": "npm:^0.1.1"
-    "@vitejs/plugin-react": "npm:^6.1.2"
+    "@astrojs/internal-helpers": "npm:^0.14.0"
+    "@astrojs/runtime": "npm:^0.1.4"
+    "@vitejs/plugin-react": "npm:^6.3.1"
+    entities: "npm:^9.0.0"
     ultrahtml: "npm:^1.7.0"
   peerDependencies:
     "@types/react": ^17.0.50 || ^18.0.21 || ^19.0.0
     "@types/react-dom": ^17.0.17 || ^18.0.6 || ^19.0.0
     react: ^17.0.2 || ^18.0.0 || ^19.0.0
     react-dom: ^17.0.2 || ^18.0.0 || ^19.0.0
-  checksum: 10c0/16f1599b4bd300cbc1e1c412ae88559a42b473735430531becac2ea891f842fac675eaa00f037665305d165e6f93d0f53191d2d4d16a40c2a24daa39565fbb03
+  checksum: 10c0/3ce1d9617921eaffd5d64d744a6f14e91ab532d833d3a71702e206eb8637b6e1d12d408a904aaf11738d61bd7faf2c2accbbccc9d891b369c6168f881528e0be
   languageName: node
   linkType: hard
 
-"@astrojs/react@npm:7.1.9":
-  version: 7.1.9
-  resolution: "@astrojs/react@npm:7.1.9"
+"@astrojs/react@npm:7.1.10":
+  version: 7.1.10
+  resolution: "@astrojs/react@npm:7.1.10"
   dependencies:
-    "@astrojs/internal-helpers": "npm:^0.13.2"
-    "@astrojs/react-renderer": "npm:^0.1.3"
-    "@vitejs/plugin-react": "npm:^6.2.1"
+    "@astrojs/internal-helpers": "npm:^0.14.0"
+    "@astrojs/react-renderer": "npm:^0.1.5"
+    "@vitejs/plugin-react": "npm:^6.3.1"
   peerDependencies:
     "@types/react": ^17.0.50 || ^18.0.21 || ^19.0.0
     "@types/react-dom": ^17.0.17 || ^18.0.6 || ^19.0.0
@@ -281,17 +298,7 @@ __metadata:
   peerDependenciesMeta:
     oxc-transform-react:
       optional: true
-  checksum: 10c0/1d4759a32b0125a282a9a31272ece4b3c50dc938f5069b0bf76c6427be0a820c82c65410e973633951a1e6b0398518b94108a7ca6fd49a05028528a7eea2e588
-  languageName: node
-  linkType: hard
-
-"@astrojs/runtime@npm:^0.1.1":
-  version: 0.1.1
-  resolution: "@astrojs/runtime@npm:0.1.1"
-  dependencies:
-    "@oslojs/encoding": "npm:^1.1.0"
-    clsx: "npm:^2.1.1"
-  checksum: 10c0/087aa330cdc8b4d07f6e39ba06d2cbb5f11ad0d267940019f1434dc792b9fc971dc7ff49f02a6c78f85feaa2db7c9d1fae2f8bd455348f5f0b2e2e40c764d9d4
+  checksum: 10c0/357767d0d9b97b029ee23e03a674859091251250e2ca7f9100c7a86af8c9c0949dc89f7ec5ac1e67b94c159db15edac5f1c539493a404ff343e63300c7c20b5b
   languageName: node
   linkType: hard
 
@@ -305,13 +312,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@astrojs/sitemap@npm:3.7.7":
-  version: 3.7.7
-  resolution: "@astrojs/sitemap@npm:3.7.7"
+"@astrojs/runtime@npm:^0.1.4":
+  version: 0.1.4
+  resolution: "@astrojs/runtime@npm:0.1.4"
+  dependencies:
+    "@oslojs/encoding": "npm:^1.1.0"
+    clsx: "npm:^2.1.1"
+  checksum: 10c0/d749b79086cb5919a1bd71e09810453863d44b3daf32222d04e5acacdb41b3b682dbe779a2cefd3c2dae89623a69d1ce7d1c3918c86caf3b2c39c58f4100e153
+  languageName: node
+  linkType: hard
+
+"@astrojs/sitemap@npm:3.7.8":
+  version: 3.7.8
+  resolution: "@astrojs/sitemap@npm:3.7.8"
   dependencies:
     sitemap: "npm:^10.0.0"
     zod: "npm:^4.6.7"
-  checksum: 10c0/542426731814531c08077d5207b52d48f899b0964a21b0d49cc3c9a6efda20bc8c4388db927e0f8b0c10d77b3f4028cf8df62779e206a8da7d4874e419d98875
+  checksum: 10c0/67d1f22008982b275d884c10e9014d9a0e01db5bdda3d00a4fb8f20eb640d4c3a72f0e70787717e3282c742a044d46ea555680900fd2b34ff396ffeaadf57f5c
   languageName: node
   linkType: hard
 
@@ -1647,10 +1664,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rolldown/pluginutils@npm:^1.0.0, @rolldown/pluginutils@npm:^1.0.1":
+"@rolldown/pluginutils@npm:^1.0.0":
   version: 1.0.1
   resolution: "@rolldown/pluginutils@npm:1.0.1"
   checksum: 10c0/99d9b06d90196823e4d8c841f258db7a16e5dbba5824a2962b05d907b79f1ba929d56f22dd744fd530936e568c865ee56a719dc31e57e13bc0a8eb4764a8d8dd
+  languageName: node
+  linkType: hard
+
+"@rolldown/pluginutils@npm:^1.1.1":
+  version: 1.1.2
+  resolution: "@rolldown/pluginutils@npm:1.1.2"
+  checksum: 10c0/e8efec560238e1e2aa6ac784a81dd6c2c1aae195c9eac1f8f4c1df43a6426d10c4c8c537fed9c5d0a1867b57c3258b7e0bdaff3a426f7d9dc995310b6f22fffe
   languageName: node
   linkType: hard
 
@@ -1975,11 +1999,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitejs/plugin-react@npm:^6.1.2, @vitejs/plugin-react@npm:^6.2.1":
-  version: 6.3.0
-  resolution: "@vitejs/plugin-react@npm:6.3.0"
+"@vitejs/plugin-react@npm:^6.3.1":
+  version: 6.3.1
+  resolution: "@vitejs/plugin-react@npm:6.3.1"
   dependencies:
-    "@rolldown/pluginutils": "npm:^1.0.1"
+    "@rolldown/pluginutils": "npm:^1.1.1"
   peerDependencies:
     "@rolldown/plugin-babel": ^0.1.7 || ^0.2.0 || ^0.3.0
     babel-plugin-react-compiler: ^1.0.0
@@ -1992,7 +2016,7 @@ __metadata:
       optional: true
     oxc-transform-react:
       optional: true
-  checksum: 10c0/4a938ca2deda70f25738ae6c2397f03b22a0690205f1a519b84fb175542912d4a9db2343b5505c113bf5c7ab5975a504f8ff75a817f1c6716db0e12338289dbc
+  checksum: 10c0/1a73b6621e2d118bf374f1d55b29202dcaeadafb713646d67abf744d579cb47120f38a3134ddcc28be728be6be9edff0eee3f223d4bbe73bd24153c377cf6a66
   languageName: node
   linkType: hard
 
@@ -2587,8 +2611,8 @@ __metadata:
   resolution: "dev-log@workspace:."
   dependencies:
     "@astrojs/check": "npm:0.9.12"
-    "@astrojs/react": "npm:7.1.9"
-    "@astrojs/sitemap": "npm:3.7.7"
+    "@astrojs/react": "npm:7.1.10"
+    "@astrojs/sitemap": "npm:3.7.8"
     "@biomejs/biome": "npm:2.6.10"
     "@playwright/test": "npm:1.65.2"
     "@popperjs/core": "npm:^2.11.8"
