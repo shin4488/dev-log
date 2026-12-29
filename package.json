@@ -7,7 +7,7 @@
     "url": "https://github.com/shin4488/dev-log/issues"
   },
   "dependencies": {
-    "@astrojs/react": "7.1.10",
+    "@astrojs/react": "7.1.11",
     "@astrojs/sitemap": "3.7.8",
     "@popperjs/core": "^2.11.8",
     "astro": "7.5.1",
